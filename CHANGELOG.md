@@ -1,8 +1,11 @@
 # Changelog
 
-## Next
+## 0.2.0
 
 - New: a mod project can list custom weapons (`weapons` in `mod.json`). The build writes a `main.lua` that makes each one through Obsidian API, drawn with a model from the project.
+- New: a build stops when a mesh of a model uses a geometry or skin the model doesn't have, and names the file and the mesh. The game crashes when such a model spawns. Ready-made `.unit` files are checked too.
+- Changed: removed the logo and name from the top left corner.
+- Changed: squared all corners, including the check boxes, the dropdown lists and the window on Windows 11.
 
 ## 0.1.0
 

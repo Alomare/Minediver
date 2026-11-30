@@ -157,7 +157,7 @@
   .parts td:nth-child(2) { width: 72px; }
   .parts td:nth-child(4) { width: 56px; }
   .clips { display: flex; flex-direction: column; }
-  .clip { display: flex; align-items: center; gap: 8px; height: 28px; font-size: 12px; border-radius: 4px; }
+  .clip { display: flex; align-items: center; gap: 8px; height: 28px; font-size: 12px; }
   .clip.on { background: var(--accent-soft); }
   .clip .icon { height: 24px; width: 24px; }
   .note { margin-top: 10px; }

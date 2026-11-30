@@ -29,5 +29,5 @@
   .preview.big img { cursor: zoom-in; }
   .preview.actual { overflow: auto; place-items: start; }
   .preview.actual img { max-width: none; max-height: none; cursor: zoom-out; }
-  .kind { color: var(--faint); font-weight: 600; background: var(--bg); padding: 4px 10px; border-radius: 4px; }
+  .kind { color: var(--faint); font-weight: 600; background: var(--bg); padding: 4px 10px; }
 </style>

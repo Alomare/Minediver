@@ -143,7 +143,7 @@
   .row { display: flex; gap: 8px; align-items: center; }
   .row input { flex: 1; }
   .lbl { color: var(--muted); width: 56px; flex: none; }
-  .seed { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--mod); border-radius: 6px; background: var(--mod-soft); }
+  .seed { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--mod); background: var(--mod-soft); }
   .fields { display: grid; grid-template-columns: 1fr 1fr 120px; gap: 8px; }
   .fields label { display: flex; flex-direction: column; gap: 4px; }
   .list { display: flex; flex-direction: column; border-top: 1px solid var(--line-soft); }
@@ -154,6 +154,6 @@
   .nm, .file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .file { color: var(--faint); }
   .msg { margin: 0; color: var(--muted); }
-  .report { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; }
+  .report { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); }
   .report p { margin: 0; }
 </style>

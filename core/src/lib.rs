@@ -7,6 +7,7 @@ pub mod category;
 pub mod harvest;
 pub mod hash;
 pub mod unit;
+pub mod unit_check;
 pub mod audio;
 pub mod export;
 pub mod filter;

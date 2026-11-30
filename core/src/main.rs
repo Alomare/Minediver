@@ -282,6 +282,24 @@ fn selftest(ar: &Archive) -> Result<()> {
     let linker = minediver::links::Linker::new(ar);
     let ex = Exporter::new(ar, &names, &linker);
     let units: Vec<_> = ar.assets.iter().filter(|a| a.type_hash == th && a.patch.is_none()).collect();
+    // The check for broken mod models must accept every unit of the game.
+    let checks: Vec<_> = units
+        .par_iter()
+        .map(|a| -> Result<_> {
+            let (d, _) = ar.read_variant(a, 0)?;
+            Ok((minediver::unit_check::check(&d), minediver::unit::parse(&d)?.geometries.len()))
+        })
+        .collect::<Result<_>>()?;
+    let (mut good, mut unknown, mut empty) = (0, 0, 0);
+    for (a, (c, geometries)) in units.iter().zip(&checks) {
+        match c {
+            minediver::unit_check::Checked::Good => good += 1,
+            minediver::unit_check::Checked::Unknown if *geometries == 0 => empty += 1,
+            minediver::unit_check::Checked::Unknown => unknown += 1,
+            minediver::unit_check::Checked::Bad(b) => println!("mesh check refuses {:016x}: {b}", a.name_hash),
+        }
+    }
+    println!("mesh check: {good} good, {} refused, {unknown} unknown, {empty} without geometry", units.len() - good - unknown - empty);
     let results: Vec<Result<bool>> = units
         .par_iter()
         .map(|a| -> Result<bool> {

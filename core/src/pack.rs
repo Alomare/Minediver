@@ -215,6 +215,11 @@ pub fn build(ar: &Archive, names: &NameDb, project_dir: &Path, out: &Path) -> Re
         if copies.iter().any(|a| a.variants.len() > 1) {
             notes.push(format!("{} has language variants; the new file replaces all of them", r.name));
         }
+        if r.ty == "unit" {
+            if let crate::unit_check::Checked::Bad(b) = crate::unit_check::check(&bytes) {
+                bail!("{}: {b}. The game would crash when it spawns", r.file);
+            }
+        }
         let mut bytes = bytes;
         if r.base.is_some() && r.ty == "unit" {
             // The unit names its material by its own name: point it at the copy made below.

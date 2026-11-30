@@ -52,7 +52,7 @@
 
 <style>
   .status { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 12px; background: var(--panel); border-top: 1px solid var(--line); min-width: 0; }
-  .bar { width: 180px; height: 4px; background: var(--raised); border-radius: 2px; overflow: hidden; flex: none; }
+  .bar { width: 180px; height: 4px; background: var(--raised); overflow: hidden; flex: none; }
   .bar div { height: 100%; background: var(--accent); transition: width 80ms linear; }
   .cur { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 40vw; }
   .small { height: 22px; font-size: 12px; padding: 0 6px; }
@@ -62,7 +62,7 @@
   .small.icon { width: 22px; padding: 0; justify-content: center; }
   .link { border: 0; background: none; padding: 0; height: auto; text-decoration: underline; cursor: pointer; }
   .bad { color: var(--bad); }
-  .errors { position: fixed; left: 10px; bottom: 36px; width: min(720px, 90vw); max-height: 40vh; display: flex; flex-direction: column; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); z-index: 30; }
+  .errors { position: fixed; left: 10px; bottom: 36px; width: min(720px, 90vw); max-height: 40vh; display: flex; flex-direction: column; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 30; }
   .eh { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 4px 10px; border-bottom: 1px solid var(--line); }
   pre { margin: 0; padding: 8px 10px; overflow: auto; font: 12px/1.5 var(--mono); user-select: text; }
 </style>

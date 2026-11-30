@@ -108,7 +108,6 @@
 
 <div class="shell" style="grid-template-columns: {app.summary ? `${side}px 0 minmax(0, 1fr) 0 ${insp}px` : '1fr'}">
   <header class="top">
-    <div class="brand"><Logo size={20} /><span>Minediver</span></div>
     <div class="search">
       <Search size={15} />
       <input bind:this={searchEl} bind:value={app.text} oninput={onSearch} placeholder="Search names, types, hashes" spellcheck="false" />
@@ -168,10 +167,9 @@
     grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 0 8px;
     background: var(--panel); border-bottom: 1px solid var(--line);
   }
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 750; letter-spacing: 0.01em; padding: 0 10px 0 2px; }
   .search {
     display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 9px; width: min(520px, 42vw);
-    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); color: var(--faint);
+    background: var(--bg); border: 1px solid var(--line); color: var(--faint);
   }
   .search:focus-within { border-color: var(--accent); }
   .search input { flex: 1; border: 0; background: transparent; height: 26px; padding: 0; color: var(--text); outline: none; }
@@ -190,6 +188,6 @@
   .start { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
   .start h1 { margin: 6px 0 0; font-size: 20px; font-weight: 700; }
   .start p { margin: 0 0 8px; max-width: 460px; text-align: center; }
-  .bar { width: 280px; height: 4px; background: var(--raised); border-radius: 2px; overflow: hidden; }
+  .bar { width: 280px; height: 4px; background: var(--raised); overflow: hidden; }
   .bar div { height: 100%; background: var(--accent); }
 </style>

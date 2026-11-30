@@ -18,7 +18,7 @@
 
 <style>
   .backdrop { position: fixed; inset: 0; background: oklch(0 0 0 / 0.4); display: grid; place-items: center; z-index: 20; }
-  .dialog { max-height: 86vh; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+  .dialog { max-height: 86vh; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
   header { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); }
   h2 { margin: 0; font-size: 15px; font-weight: 700; }
   .body { padding: 14px 16px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }

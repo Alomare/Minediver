@@ -23,7 +23,6 @@
   --checker-a: oklch(0.24 0 0);
   --checker-b: oklch(0.2 0 0);
   --shadow: 0 8px 28px oklch(0 0 0 / 0.45);
-  --radius: 5px;
   --row: 26px;
   --ui: "Manrope Variable", "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -54,7 +53,7 @@
   color-scheme: light;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
 html, body, #app { height: 100%; margin: 0; }
 body {
   background: var(--bg);
@@ -73,7 +72,7 @@ input, button, select, textarea { font: inherit; color: inherit; }
 button {
   display: inline-flex; align-items: center; gap: 6px;
   height: 28px; padding: 0 10px;
-  background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--raised); border: 1px solid var(--line);
   cursor: pointer; white-space: nowrap;
 }
 button:hover:not(:disabled) { background: var(--hover); }
@@ -88,20 +87,48 @@ button.icon { width: 28px; padding: 0; justify-content: center; }
 
 input[type="text"], input:not([type]), select, textarea {
   height: 28px; padding: 0 8px; min-width: 0;
-  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--bg); border: 1px solid var(--line);
 }
 textarea { height: auto; padding: 6px 8px; resize: vertical; font-family: var(--mono); font-size: 12px; user-select: text; }
-select { padding-right: 4px; }
-input[type="checkbox"] { accent-color: var(--accent); margin: 0; }
+/* The list of a select is drawn by the system, with round corners, unless the webview can style it. */
+select {
+  appearance: none; padding-right: 24px; cursor: pointer; background-repeat: no-repeat;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%; background-size: 5px 5px;
+}
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { align-items: center; }
+  select::picker-icon { display: none; }
+  ::picker(select) {
+    margin-top: 2px; padding: 4px 0; border: 1px solid var(--line); border-radius: 0;
+    background: var(--raised); color: var(--text); box-shadow: var(--shadow); max-height: min(420px, 60vh);
+  }
+  select option { padding: 4px 12px 4px 8px; gap: 6px; border-radius: 0; cursor: pointer; }
+  select option:hover, select option:focus-visible { background: var(--hover); outline: none; }
+  select option:checked { color: var(--accent); }
+  select option:not(:checked)::checkmark { visibility: hidden; }
+}
+/* Drawn here: the corners of the system check box can't be squared. */
+input[type="checkbox"] {
+  appearance: none; flex: none; display: inline-grid; place-content: center; width: 14px; height: 14px; margin: 0; padding: 0;
+  background: var(--bg); border: 1px solid var(--faint); cursor: pointer;
+}
+input[type="checkbox"]::before { content: ""; width: 10px; height: 10px; background: var(--accent-ink); visibility: hidden; }
+input[type="checkbox"]:hover:not(:disabled) { border-color: var(--accent); }
+input[type="checkbox"]:checked, input[type="checkbox"]:indeterminate { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"]:checked::before { visibility: visible; clip-path: polygon(14% 46%, 0 60%, 40% 98%, 100% 22%, 86% 10%, 39% 70%); }
+input[type="checkbox"]:indeterminate::before { visibility: visible; clip-path: inset(4px 1px); }
+input[type="checkbox"]:disabled { opacity: 0.45; cursor: default; }
 label.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid var(--panel); border-radius: 6px; }
+::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid var(--panel); }
 ::-webkit-scrollbar-thumb:hover { background: var(--faint); }
 ::-webkit-scrollbar-corner { background: transparent; }
 
-.kbd { font-family: var(--mono); font-size: 11px; color: var(--faint); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+.kbd { font-family: var(--mono); font-size: 11px; color: var(--faint); border: 1px solid var(--line); padding: 0 4px; }
 .section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
 
 /* Tooltips: [data-tip] shows after a short wait, styled like the app. */
@@ -109,7 +136,7 @@ label.check { display: inline-flex; align-items: center; gap: 6px; cursor: point
 [data-tip]:hover::after {
   content: attr(data-tip);
   position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
-  background: var(--raised); color: var(--text); border: 1px solid var(--line); border-radius: 4px;
+  background: var(--raised); color: var(--text); border: 1px solid var(--line);
   padding: 3px 7px; font-size: 12px; font-weight: 500; white-space: nowrap; pointer-events: none; z-index: 50;
   box-shadow: var(--shadow); animation: tip 0s 0.45s both;
 }
@@ -120,7 +147,7 @@ label.check { display: inline-flex; align-items: center; gap: 6px; cursor: point
 input, textarea { caret-color: var(--accent); }
 
 /* Kind colours, shared by the sidebar and the table. */
-.dot { width: 7px; height: 7px; border-radius: 2px; flex: none; background: var(--faint); }
+.dot { width: 7px; height: 7px; flex: none; background: var(--faint); }
 .dot.model { background: oklch(0.74 0.12 65); }
 .dot.texture { background: oklch(0.7 0.11 200); }
 .dot.audio { background: oklch(0.72 0.12 300); }

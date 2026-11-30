@@ -231,7 +231,7 @@
   .table { display: flex; flex-direction: column; height: 100%; outline: none; }
   .head, .row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 128px 150px 86px 150px; align-items: center; }
   .head { height: 30px; border-bottom: 1px solid var(--line); background: var(--panel); }
-  .col { background: transparent; border: 0; border-radius: 0; height: 30px; padding: 0 10px; color: var(--faint); font-size: 12px; font-weight: 650; display: flex; align-items: center; gap: 6px; }
+  .col { background: transparent; border: 0; height: 30px; padding: 0 10px; color: var(--faint); font-size: 12px; font-weight: 650; display: flex; align-items: center; gap: 6px; }
   button.col:hover { color: var(--text); background: transparent; }
   .col.size { justify-content: flex-end; }
   .cb { display: grid; place-items: center; height: 100%; cursor: pointer; }
@@ -251,7 +251,7 @@
   .empty { position: absolute; inset: 40px 0 auto; text-align: center; color: var(--faint); }
   .menu {
     position: fixed; z-index: 40; min-width: 240px; padding: 4px; display: flex; flex-direction: column;
-    background: var(--raised); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow);
+    background: var(--raised); border: 1px solid var(--line); box-shadow: var(--shadow);
   }
   .menu button { justify-content: flex-start; width: 100%; }
   .menu .kbd { margin-left: auto; }

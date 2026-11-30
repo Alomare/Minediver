@@ -83,7 +83,7 @@
   .types { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
   .t { display: grid; grid-template-columns: 130px 1fr 80px; align-items: center; gap: 8px; font-size: 12px; }
   .t .faint { text-align: right; }
-  .bar { height: 4px; background: var(--raised); border-radius: 2px; overflow: hidden; }
+  .bar { height: 4px; background: var(--raised); overflow: hidden; }
   .bar div { height: 100%; background: var(--accent); }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .guess { display: flex; flex-direction: column; gap: 6px; }

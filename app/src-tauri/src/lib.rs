@@ -546,6 +546,21 @@ fn preview(app: &AppHandle, path: &str) -> Result<(Vec<u8>, &'static str), Strin
     }
 }
 
+/// Windows 11 rounds the corners of every window unless the window asks it not to.
+#[cfg(windows)]
+fn square_window(window: &tauri::WebviewWindow) {
+    #[link(name = "dwmapi")]
+    unsafe extern "system" {
+        fn DwmSetWindowAttribute(hwnd: *mut std::ffi::c_void, attribute: u32, value: *const std::ffi::c_void, size: u32) -> i32;
+    }
+    const WINDOW_CORNER_PREFERENCE: u32 = 33;
+    let do_not_round = 1u32;
+    if let Ok(hwnd) = window.hwnd() {
+        // Windows 10 doesn't know the attribute, and answers with an error that changes nothing.
+        unsafe { DwmSetWindowAttribute(hwnd.0, WINDOW_CORNER_PREFERENCE, (&raw const do_not_round).cast(), 4) };
+    }
+}
+
 pub fn run() {
     let portable = portable_data();
     if let Some(d) = &portable {
@@ -569,6 +584,10 @@ pub fn run() {
         .manage(App { loaded: RwLock::new(None), names: Arc::new(NameDb::builtin()), cancel: Default::default(), busy: Default::default(), settings: Mutex::new(Settings::default()) })
         .setup(|app| {
             let handle = app.handle().clone();
+            #[cfg(windows)]
+            if let Some(w) = app.get_webview_window("main") {
+                square_window(&w);
+            }
             if let Some(p) = settings_path(&handle) {
                 if let Ok(t) = std::fs::read_to_string(p) {
                     if let Ok(s) = serde_json::from_str::<Settings>(&t) {

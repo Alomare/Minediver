@@ -152,7 +152,7 @@
   button.twist:hover { color: var(--text); background: transparent; }
   .twist :global(svg) { transition: transform 120ms; }
   .twist.open :global(svg) { transform: rotate(90deg); }
-  .item { flex: 1; justify-content: space-between; height: 27px; border: 0; background: transparent; padding: 0 8px; border-radius: 4px; color: var(--muted); min-width: 0; }
+  .item { flex: 1; justify-content: space-between; height: 27px; border: 0; background: transparent; padding: 0 8px; color: var(--muted); min-width: 0; }
   .item .label { display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .item:hover { background: var(--hover); color: var(--text); }
   .item.on { background: var(--accent-soft); color: var(--text); }
